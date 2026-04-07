@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Billing Page</h2>
+
+<form action="/generate-bill-ui" method="post">
+
+Email: <input name="email" required><br><br>
+
+<h3>Products</h3>
+<div id="products">
+<input name="product_id" type="number" required>
+<input name="quantity" type="number" required><br><br>
+</div>
+
+<button type="button" onclick="addRow()">Add New</button>
+
+<hr>
+
+<h3>Denominations</h3>
+500: <input name="d_500"><br>
+200: <input name="d_200"><br>
+100: <input name="d_100"><br>
+50: <input name="d_50"><br>
+20: <input name="d_20"><br>
+10: <input name="d_10"><br><br>
+
+Paid Amount: <input name="paid_amount" required><br><br>
+
+<button type="submit">Generate Bill</button>
+
+</form>
+
+<script>
+function addRow(){
+document.getElementById("products").innerHTML +=
+'<input name="product_id" type="number" required>\
+ <input name="quantity" type="number" required><br><br>';
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Bill Summary</h2>
+
+<p>Email: {{ email }}</p>
+
+<table border="1">
+<tr>
+<th>Product</th>
+<th>Qty</th>
+<th>Price</th>
+<th>Tax</th>
+<th>Total</th>
+</tr>
+
+{% for i in items %}
+<tr>
+<td>{{ i.product_name }}</td>
+<td>{{ i.quantity }}</td>
+<td>{{ i.price }}</td>
+<td>{{ i.tax }}</td>
+<td>{{ i.total }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+<p>Total: {{ total }}</p>
+<p>Tax: {{ tax }}</p>
+<p>Rounded: {{ rounded }}</p>
+<p>Balance: {{ balance }}</p>
+
+<h3>Change</h3>
+{% for k,v in change.items() %}
+<p>{{ k }} : {{ v }}</p>
+{% endfor %}
+
+</body>
+</html>
